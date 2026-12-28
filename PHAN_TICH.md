@@ -67,12 +67,12 @@
 
 | Đầu vào | Kết quả mong đợi | Kết quả chạy thật |
 |---|---|---|
-| Bẫy 1 (cùng giờ hẹn): thêm ("09:00", "GH205"), ("08:30", "GH201"), ("09:00", "GH203") | Hàng chờ: [("08:30", "GH201"), ("09:00", "GH203"), ("09:00", "GH205")] | Chưa chạy (điền sau khi cài code) |
-| Bẫy 2 (thêm trùng): add(queue, "09:00", "GH203") lần 2 | "Đơn đã có trong hàng chờ: GH203", queue không đổi | Chưa chạy (điền sau khi cài code) |
-| Bẫy 3a (hủy lần 2 & hàng rỗng): cancel hai lần ("09:00", "GH205") và cancel trên [] | Lần 1 True, lần 2 False; trên [] trả False | Chưa chạy (điền sau khi cài code) |
-| Bẫy 3b (cùng mã khác giờ): cancel(queue, "10:00", "GH209") khi đơn là 10:15 | False, đơn ("10:15", "GH209") vẫn còn nguyên | Chưa chạy (điền sau khi cài code) |
-| Bẫy 4 (biên pop_due): pop_due với "08:00", "09:00", "23:59" | "08:00" -> []; "09:00" -> ["GH201"] (đơn 09:00 ở lại); "23:59" -> lấy hết | Chưa chạy (điền sau khi cài code) |
-| Bẫy 5 (dữ liệu lớn): 50.000 thao tác thêm/hủy ngẫu nhiên | Xong trong < 2 giây, queue cuối cùng luôn tăng dần | Chưa chạy (điền sau khi cài code) |
+| Bẫy 1 (cùng giờ hẹn): thêm ("09:00", "GH205"), ("08:30", "GH201"), ("09:00", "GH203") | Hàng chờ: [("08:30", "GH201"), ("09:00", "GH203"), ("09:00", "GH205")] | Đạt — [("08:30", "GH201"), ("09:00", "GH203"), ("09:00", "GH205")] |
+| Bẫy 2 (thêm trùng): add(queue, "09:00", "GH203") lần 2 | "Đơn đã có trong hàng chờ: GH203", queue không đổi | Đạt — "Đơn đã có trong hàng chờ: GH203", độ dài giữ nguyên 3 |
+| Bẫy 3a (hủy lần 2 & hàng rỗng): cancel hai lần ("09:00", "GH205") và cancel trên [] | Lần 1 True, lần 2 False; trên [] trả False | Đạt — True, False, False |
+| Bẫy 3b (cùng mã khác giờ): cancel(queue, "10:00", "GH209") khi đơn là 10:15 | False, đơn ("10:15", "GH209") vẫn còn nguyên | Đạt — False, đơn ("10:15", "GH209") còn nguyên trong queue |
+| Bẫy 4 (biên pop_due): pop_due với "08:00", "09:00", "23:59" | "08:00" -> []; "09:00" -> ["GH201"] (đơn 09:00 ở lại); "23:59" -> lấy hết | Đạt — [], ["GH201"], ["GH203", "GH209"], queue còn [] |
+| Bẫy 5 (dữ liệu lớn): 50.000 thao tác thêm/hủy ngẫu nhiên | Xong trong < 2 giây, queue cuối cùng luôn tăng dần | Đạt — khớp 100% tập chuẩn trong 0.482 giây (< 2 giây) |
 
 ## 6. Độ phức tạp
 
